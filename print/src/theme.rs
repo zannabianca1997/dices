@@ -434,7 +434,17 @@ mod tests {
         );
 
         assert!(theme.style(&Element::Fluff).dimmed.unwrap_or(false));
-        assert!(!theme.style(&Element::Value(Some(ValueElement::Null))).dimmed.unwrap_or(false));
-        assert!(theme.style(&Element::Value(Some(ValueElement::Integer))).dimmed.unwrap_or(false));
+        assert!(
+            !theme
+                .style(&Element::Value(Some(ValueElement::Null)))
+                .dimmed
+                .unwrap_or(false)
+        );
+        assert!(
+            theme
+                .style(&Element::Value(Some(ValueElement::Integer)))
+                .dimmed
+                .unwrap_or(false)
+        );
     }
 }

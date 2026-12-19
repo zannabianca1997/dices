@@ -4,7 +4,10 @@ use pest::iterators::Pair;
 
 use crate::{ParseCommandError, Rule, expr::build_expr};
 
-pub(super) fn build_list_expr(pair: Pair<Rule>, input: &ValueString) -> Result<Expr, ParseCommandError> {
+pub(super) fn build_list_expr(
+    pair: Pair<Rule>,
+    input: &ValueString,
+) -> Result<Expr, ParseCommandError> {
     let items: Result<Vec<_>, _> = pair.into_inner().map(|p| build_expr(p, input)).collect();
     Ok(Expr::List(Box::new(ListExpr { items: items? })))
 }

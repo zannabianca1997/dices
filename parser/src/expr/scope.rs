@@ -43,7 +43,10 @@ pub(crate) fn build_scope_inner(
 }
 
 /// Build a scope expression from a `scope` rule pair.
-pub(crate) fn build_scope_expr(pair: Pair<Rule>, input: &ValueString) -> Result<Expr, ParseCommandError> {
+pub(crate) fn build_scope_expr(
+    pair: Pair<Rule>,
+    input: &ValueString,
+) -> Result<Expr, ParseCommandError> {
     let inner = pair.into_inner().next().unwrap();
     let scope_inner = build_scope_inner(inner, input)?;
     Ok(Expr::Scope(Box::new(ScopeExpr(scope_inner))))

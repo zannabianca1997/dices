@@ -156,7 +156,10 @@ mod tests {
             op: dices_ast::expr::binary::BinOp::Add,
             rhs: int("2"),
         }));
-        assert_eq!(scope.statements[0], set(member(var("a"), index), int("3")).into());
+        assert_eq!(
+            scope.statements[0],
+            set(member(var("a"), index), int("3")).into()
+        );
     }
 
     #[test]
@@ -164,10 +167,7 @@ mod tests {
         let scope = parse("a.b.c[2].g = 5");
         // a -> .b -> .c -> [2] -> .g
         let expected = member(
-            member(
-                member(member(var("a"), string("b")), string("c")),
-                int("2"),
-            ),
+            member(member(member(var("a"), string("b")), string("c")), int("2")),
             string("g"),
         );
         assert_eq!(scope.statements[0], set(expected, int("5")).into());

@@ -174,21 +174,16 @@ pub(crate) fn assign_member(
     rhs: Value,
 ) -> Result<Value, EvalError> {
     match container {
-        Value::Injected(_)
-        | Value::Null(_)
-        | Value::Bool(_)
-        | Value::Int(_) => Err(EvalError::NonIndexable { container }),
+        Value::Injected(_) | Value::Null(_) | Value::Bool(_) | Value::Int(_) => {
+            Err(EvalError::NonIndexable { container })
+        }
         Value::String(value_string) => assign_string_member(value_string, index, rhs),
         Value::List(value_list) => assign_list_member(value_list, index, rhs),
         Value::Map(value_map) => assign_map_member(value_map, index, rhs),
     }
 }
 
-fn assign_map_member(
-    value_map: ValueMap,
-    index: Value,
-    rhs: Value,
-) -> Result<Value, EvalError> {
+fn assign_map_member(value_map: ValueMap, index: Value, rhs: Value) -> Result<Value, EvalError> {
     let key = ValueString::try_from(index)?;
     let mut inner: std::collections::BTreeMap<ValueString, Value> =
         std::collections::BTreeMap::clone(&value_map);
@@ -196,11 +191,7 @@ fn assign_map_member(
     Ok(ValueMap::new(inner).into())
 }
 
-fn assign_list_member(
-    value_list: ValueList,
-    index: Value,
-    rhs: Value,
-) -> Result<Value, EvalError> {
+fn assign_list_member(value_list: ValueList, index: Value, rhs: Value) -> Result<Value, EvalError> {
     let len = ValueInt::from_usize(value_list.len()).unwrap();
     if len.is_zero() {
         return Err(EvalError::NonIndexable {
@@ -260,9 +251,8 @@ fn assign_string_member(
         SequenceIndex::Item { idx } => {
             let idx = idx.mod_floor(&len).to_usize().unwrap();
             let (byte_idx, ch) = value_string.char_indices().nth(idx).unwrap();
-            let mut result = String::with_capacity(
-                value_string.len() - ch.len_utf8() + rhs_string.len(),
-            );
+            let mut result =
+                String::with_capacity(value_string.len() - ch.len_utf8() + rhs_string.len());
             result.push_str(&value_string.as_str()[..byte_idx]);
             result.push_str(rhs_string.as_str());
             result.push_str(&value_string.as_str()[byte_idx + ch.len_utf8()..]);
@@ -302,13 +292,7 @@ fn assign_string_member(
 
 #[cfg(test)]
 mod tests {
-    use dices_values::{
-        Value,
-        int::ValueInt,
-        list::ValueList,
-        map::ValueMap,
-        string::ValueString,
-    };
+    use dices_values::{Value, int::ValueInt, list::ValueList, map::ValueMap, string::ValueString};
     use std::collections::BTreeMap;
 
     use super::{assign_member, read_member};

@@ -7,7 +7,10 @@ use pest::iterators::Pair;
 
 use crate::{ParseCommandError, Rule, expr::build_expr, literal};
 
-pub(super) fn build_map_expr(pair: Pair<Rule>, input: &ValueString) -> Result<Expr, ParseCommandError> {
+pub(super) fn build_map_expr(
+    pair: Pair<Rule>,
+    input: &ValueString,
+) -> Result<Expr, ParseCommandError> {
     let mut pairs = pair.into_inner();
     let mut items = Vec::new();
     while let Some(key_pair) = pairs.next() {

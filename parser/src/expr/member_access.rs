@@ -34,9 +34,9 @@ pub(crate) fn build_member_index(
     match pair.as_rule() {
         Rule::expr => build_expr(pair, input),
         Rule::int => Ok(Expr::Literal(Box::new(build_int_literal(pair)?.into()))),
-        Rule::identifier | Rule::string => Ok(Expr::Literal(Box::new(
-            build_map_key(input, pair)?.into(),
-        ))),
+        Rule::identifier | Rule::string => {
+            Ok(Expr::Literal(Box::new(build_map_key(input, pair)?.into())))
+        }
         r => crate::unexpected_rule(r),
     }
 }

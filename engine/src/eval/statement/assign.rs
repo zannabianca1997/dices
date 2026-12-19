@@ -246,10 +246,7 @@ mod tests {
             member(Lhs::Variable(ident("a")), var_expr("i")),
             var_expr("a"),
         );
-        assert_eq!(
-            reads(&stmt),
-            [ident("a"), ident("i")].into_iter().collect()
-        );
+        assert_eq!(reads(&stmt), [ident("a"), ident("i")].into_iter().collect());
         assert_eq!(sets(&stmt), [ident("a")].into_iter().collect());
     }
 }

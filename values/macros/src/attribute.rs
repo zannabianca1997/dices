@@ -80,9 +80,7 @@ pub fn injectable(attr: TokenStream, item: TokenStream) -> syn::Result<TokenStre
     let inner = inner_fn(&func);
 
     // Fetch each required argument, padding missing ones with null.
-    let arg_idents: Vec<_> = (0..n_args)
-        .map(|i| format_ident!("__arg{i}"))
-        .collect();
+    let arg_idents: Vec<_> = (0..n_args).map(|i| format_ident!("__arg{i}")).collect();
 
     let arg_fetches = arg_idents.iter().enumerate().map(|(i, ident)| {
         quote! {
@@ -159,10 +157,8 @@ pub fn injectable(attr: TokenStream, item: TokenStream) -> syn::Result<TokenStre
 
     let describable = describable_impl("function", name, quote! { impl }, quote! { for #name });
 
-    let manual_page =
-        parse_doc_for_manual_page(&func.attrs).map(|(path, title, content)| {
-            manual_page_impl(name, &path, &title, &content)
-        });
+    let manual_page = parse_doc_for_manual_page(&func.attrs)
+        .map(|(path, title, content)| manual_page_impl(name, &path, &title, &content));
 
     Ok(quote! {
         #[derive(
