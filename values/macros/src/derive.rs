@@ -148,7 +148,7 @@ pub fn describable_impl(
 ///
 /// Expected format:
 ///
-/// ```
+/// ```text
 /// /// 2.3. Title of the page
 /// ///
 /// /// Content of the page
