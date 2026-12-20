@@ -13,7 +13,7 @@ Ensure [`cargo`](https://doc.rust-lang.org/cargo/) is installed on your computer
 and then run:
 
 ```sh
-cargo install --git https://repos.zannabianca1997.site/zannabianca1997/dices.git
+cargo install --git https://repos.cursedte.ch/zannabianca1997/dices.git
 ```
 
 You should see a lot of text while it compiles. When it stop, run `dices` and
@@ -38,4 +38,4 @@ it at will.
 This program was made by *zannabianca1997*, trying to resist the urge to buy a
 dice set. If you found any problem with the program itself, or want to
 contribute, you can send a PR, or contact me at
-[zannabianca199712@gmail.com](mailto:zannabianca199712@gmail.com).
+[zannabianca1997@cursedte.ch](mailto:zannabianca1997@cursedte.ch).
