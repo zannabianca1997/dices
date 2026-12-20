@@ -1,28 +1,12 @@
+# shared rust ci
+
 name: ci
 
 on:
   pull_request:
   workflow_dispatch:
 
-# a new push to a pr makes the previous run's jobs obsolete
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  verify:
-    runs-on: [rust-kara]
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Formatting
-        run: cargo fmt --check
-
-      - name: Check
-        run: cargo check --workspace
-
-      - name: Build
-        run: cargo build --workspace
-
-      - name: Test
-        run: cargo test --workspace
+  ci:
+    uses: zannabianca1997/ci/.forgejo/workflows/rust.yaml@main
+    secrets: inherit
