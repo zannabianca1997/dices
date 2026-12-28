@@ -34,7 +34,7 @@ dices-values = { path = "values" }
 dices-values-macros = { path = "values/macros" }
 
 derive_more = { version = "2.1.1", features = ["full"] }
-figment = { version = "0.10.19", features = ["env", "toml"] }
+figment = { version = "0.11.0", features = ["env", "toml"] }
 itertools = "0.16.0"
 lazy-regex = "3.6.0"
 linkme = "0.3.36"
